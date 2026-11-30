@@ -453,3 +453,135 @@ curves.
 * **Надмірно великий `overlap` (40–50% і більше):**
   * *Кількість векторів:* різко зростає (майже вдвічі більше чанків на той самий обсяг тексту), що швидко вичерпує ліміти безкоштовного тарифу Pinecone та збільшує час пошуку.
   * *Якість пошуку:* у топ-`k` видачі починають з’являтися майже ідентичні дублікати сусідніх чанків з однієї й тієї самої статті, витісняючи інші релевантні документи та знижуючи різноманітність (*diversity*) результатів.
+
+
+# Частина 5 — Гібридний пошук
+
+```text
+
+1. Завантаження датасету та побудова локального індексу BM25...
+   Індекс BM25 побудовано для 10000 документів.
+
+2. Підключення до Pinecone та завантаження моделі SPECTER2...
+No sentence-transformers model found with name allenai/specter2_base. Creating a new one with mean pooling.
+
+3. Запуск порівняльного тестування на 3 запитах...
+
+##########################################################################################
+ЗАПИТ #1: "Markov Chain Monte Carlo Metropolis-Hastings sampling"
+##########################################################################################
+
+--- [1] BM25 (Лексичний пошук за ключовими словами) — Top-5 ---
+1. [ID: 0704.3433] BM25: 31.6084 | Cat: cs.AI | Bayesian approach to rough set
+2. [ID: 0705.0742] BM25: 30.3051 | Cat: cs.GL | MIMO detection employing Markov Chain Monte Carlo
+3. [ID: 0704.0048] BM25: 28.7150 | Cat: gr-qc | Inference on white dwarf binary systems using the first round Mock LISA
+
+4. [ID: 0704.1625] BM25: 23.5439 | Cat: math.PR | A Systematic Scan for 7-colourings of the Grid
+5. [ID: 0704.1074] BM25: 22.4740 | Cat: math.ST | Markov basis and Groebner basis of Segre-Veronese configuration for
+  te
+
+--- [2] VECTOR SEARCH (Семантичний пошук Pinecone) — Top-5 ---
+1. [ID: 0706.0118] CosSim: 0.8575 | Cat: q-bio.QM | DIA-MCIS. An Importance Sampling Network Randomizer for Network Motif
+  
+2. [ID: 0704.3433] CosSim: 0.8568 | Cat: cs.AI | Bayesian approach to rough set
+3. [ID: 0704.1625] CosSim: 0.8366 | Cat: math.PR | A Systematic Scan for 7-colourings of the Grid
+4. [ID: 0704.0062] CosSim: 0.8361 | Cat: cs.DS | On-line Viterbi Algorithm and Its Relationship to Random Walks
+5. [ID: 0704.0464] CosSim: 0.8305 | Cat: q-bio.BM | Annealed importance sampling of dileucine peptide
+
+--- [3] HYBRID SEARCH (Reciprocal Rank Fusion, k=60) — Top-5 ---
+1. [ID: 0704.3433] RRF: 0.03252 (BM25 #1, Vec #2) | Cat: cs.AI | Bayesian approach to rough set
+2. [ID: 0704.1625] RRF: 0.03150 (BM25 #4, Vec #3) | Cat: math.PR | A Systematic Scan for 7-colourings of the Grid
+3. [ID: 0705.0742] RRF: 0.03128 (BM25 #2, Vec #6) | Cat: cs.GL | MIMO detection employing Markov Chain Monte Carlo
+4. [ID: 0704.1074] RRF: 0.02967 (BM25 #5, Vec #10) | Cat: math.ST | Markov basis and Groebner basis of Segre-Veronese configurat
+5. [ID: 0704.0048] RRF: 0.02869 (BM25 #3, Vec #18) | Cat: gr-qc | Inference on white dwarf binary systems using the first roun
+
+##########################################################################################
+ЗАПИТ #2: "methods for teaching computers to understand human language and meaning"
+##########################################################################################
+
+--- [1] BM25 (Лексичний пошук за ключовими словами) — Top-5 ---
+1. [ID: 0706.1201] BM25: 28.1763 | Cat: cs.CY | Developing a Collaborative and Autonomous Training and Learning
+  Enviro
+2. [ID: 0705.3895] BM25: 26.6651 | Cat: q-bio.GN | Towards Understanding the Origin of Genetic Languages
+3. [ID: 0705.1799] BM25: 24.9211 | Cat: math.GM | Subjective Questions and Answers for a Mathematics Instructor of Higher
+
+4. [ID: 0706.0286] BM25: 24.3804 | Cat: physics.pop-ph | The social aspects of quantum entanglement
+5. [ID: 0704.3780] BM25: 21.2146 | Cat: cs.NE | Stochastic Optimization Algorithms
+
+--- [2] VECTOR SEARCH (Семантичний пошук Pinecone) — Top-5 ---
+1. [ID: 0704.1319] CosSim: 0.8812 | Cat: physics.ed-ph | Using conceptual metaphor and functional grammar to explore how language
+2. [ID: 0704.3665] CosSim: 0.8691 | Cat: cs.CL | On the Development of Text Input Method - Lessons Learned
+3. [ID: 0705.0113] CosSim: 0.8473 | Cat: math.HO | The Mathematics
+4. [ID: 0704.3182] CosSim: 0.8332 | Cat: nlin.CD | Python for Education: Computational Methods for Nonlinear Systems
+5. [ID: 0706.1127] CosSim: 0.8321 | Cat: cs.CY | Redesigning Computer-based Learning Environments: Evaluation as
+  Commun
+
+--- [3] HYBRID SEARCH (Reciprocal Rank Fusion, k=60) — Top-5 ---
+1. [ID: 0704.3665] RRF: 0.02895 (BM25 #18, Vec #2) | Cat: cs.CL | On the Development of Text Input Method - Lessons Learned
+2. [ID: 0705.1799] RRF: 0.02837 (BM25 #3, Vec #20) | Cat: math.GM | Subjective Questions and Answers for a Mathematics Instructo
+3. [ID: 0706.0286] RRF: 0.02739 (BM25 #4, Vec #25) | Cat: physics.pop-ph | The social aspects of quantum entanglement
+4. [ID: 0704.1854] RRF: 0.02721 (BM25 #13, Vec #14) | Cat: physics.ed-ph | Teaching for transfer
+5. [ID: 0706.1066] RRF: 0.02706 (BM25 #24, Vec #6) | Cat: cs.CY | Applying Test-Paradigms in a Generic Tutoring System Concept
+
+##########################################################################################
+ЗАПИТ #3: "Support Vector Machine kernel classification for gene expression"
+##########################################################################################
+
+--- [1] BM25 (Лексичний пошук за ключовими словами) — Top-5 ---
+1. [ID: 0705.0210] BM25: 29.0830 | Cat: math.ST | Un r\'esultat de consistance pour des SVM fonctionnels par interpolation
+2. [ID: 0705.0209] BM25: 25.1117 | Cat: math.ST | Support vector machine for functional data classification
+3. [ID: 0704.3453] BM25: 23.8700 | Cat: cs.AI | An Adaptive Strategy for the Classification of G-Protein Coupled
+  Recep
+4. [ID: 0705.0197] BM25: 19.4796 | Cat: cs.AI | Fault Classification in Cylinders Using Multilayer Perceptrons, Support
+
+5. [ID: 0705.2604] BM25: 18.0441 | Cat: cs.CE | Computational Intelligence for Condition Monitoring
+
+--- [2] VECTOR SEARCH (Семантичний пошук Pinecone) — Top-5 ---
+1. [ID: 0705.0209] CosSim: 0.8690 | Cat: math.ST | Support vector machine for functional data classification
+2. [ID: 0705.0210] CosSim: 0.8531 | Cat: math.ST | Un r\'esultat de consistance pour des SVM fonctionnels par interpolation
+3. [ID: 0705.2604] CosSim: 0.8420 | Cat: cs.CE | Computational Intelligence for Condition Monitoring
+4. [ID: 0704.0611] CosSim: 0.8397 | Cat: physics.comp-ph | Modeling the field of laser welding melt pool by RBFNN
+5. [ID: 0704.1028] CosSim: 0.8388 | Cat: cs.LG | A neural network approach to ordinal regression
+
+--- [3] HYBRID SEARCH (Reciprocal Rank Fusion, k=60) — Top-5 ---
+1. [ID: 0705.0210] RRF: 0.03252 (BM25 #1, Vec #2) | Cat: math.ST | Un r\'esultat de consistance pour des SVM fonctionnels par i
+2. [ID: 0705.0209] RRF: 0.03252 (BM25 #2, Vec #1) | Cat: math.ST | Support vector machine for functional data classification
+3. [ID: 0705.2604] RRF: 0.03126 (BM25 #5, Vec #3) | Cat: cs.CE | Computational Intelligence for Condition Monitoring
+4. [ID: 0705.0197] RRF: 0.03078 (BM25 #4, Vec #6) | Cat: cs.AI | Fault Classification in Cylinders Using Multilayer Perceptro
+5. [ID: 0704.1028] RRF: 0.03054 (BM25 #6, Vec #5) | Cat: cs.LG | A neural network approach to ordinal regression
+
+```
+
+## Частина 5 — Гібридний пошук (BM25 + Vector Search через RRF)
+
+### Порівняльна таблиця методів пошуку (3 запити × 3 методи)
+
+| Запит | BM25 (Топ-1 / Топ-3) | Vector Search (Топ-1 / Топ-3) | Hybrid Search — RRF (Топ-1 / Топ-3) |
+| :--- | :--- | :--- | :--- |
+| **1. Точні терміни:**<br>`"Markov Chain Monte Carlo Metropolis-Hastings sampling"` | **1.** `0704.3433` (*Bayesian approach to rough set*, `31.61`)<br>**2.** `0705.0742` (*MIMO detection employing Markov Chain Monte Carlo*, `30.31`)<br>**3.** `0704.0048` (*Inference on white dwarf binary systems...*, `28.72`) | **1.** `0706.0118` (*DIA-MCIS. An Importance Sampling Network Randomizer...*, `0.8575`)<br>**2.** `0704.3433` (*Bayesian approach to rough set*, `0.8568`)<br>**3.** `0704.1625` (*A Systematic Scan for 7-colourings of the Grid*, `0.8366`) | **1.** `0704.3433` (`RRF: 0.03252`, BM25 #1 + Vec #2)<br>**2.** `0704.1625` (`RRF: 0.03150`, BM25 #4 + Vec #3)<br>**3.** `0705.0742` (`RRF: 0.03128`, BM25 #2 + Vec #6) |
+| **2. Описове перефразування:**<br>`"methods for teaching computers to understand human language and meaning"` | **1.** `0706.1201` (*Developing a Collaborative and Autonomous Training...*, `28.18`)<br>**2.** `0705.3895` (*Towards Understanding the Origin of Genetic Languages*, `26.67`)<br>**3.** `0705.1799` (*Subjective Questions and Answers for a Mathematics Instructor...*, `24.92`) | **1.** `0704.1319` (*Using conceptual metaphor and functional grammar...*, `0.8812`)<br>**2.** `0704.3665` (*On the Development of Text Input Method...*, `0.8691`)<br>**3.** `0705.0113` (*The Mathematics*, `0.8473`) | **1.** `0704.3665` (`RRF: 0.02895`, BM25 #18 + Vec #2)<br>**2.** `0705.1799` (`RRF: 0.02837`, BM25 #3 + Vec #20)<br>**3.** `0706.0286` (`RRF: 0.02739`, BM25 #4 + Vec #25) |
+| **3. Змішаний науковий запит:**<br>`"Support Vector Machine kernel classification for gene expression"` | **1.** `0705.0210` (*Un résultat de consistance pour des SVM fonctionnels...*, `29.08`)<br>**2.** `0705.0209` (*Support vector machine for functional data classification*, `25.11`)<br>**3.** `0704.3453` (*An Adaptive Strategy for the Classification of GPCR...*, `23.87`) | **1.** `0705.0209` (*Support vector machine for functional data classification*, `0.8690`)<br>**2.** `0705.0210` (*Un résultat de consistance pour des SVM fonctionnels...*, `0.8531`)<br>**3.** `0705.2604` (*Computational Intelligence for Condition Monitoring*, `0.8420`) | **1.** `0705.0210` (`RRF: 0.03252`, BM25 #1 + Vec #2)<br>**2.** `0705.0209` (`RRF: 0.03252`, BM25 #2 + Vec #1)<br>**3.** `0705.2604` (`RRF: 0.03126`, BM25 #5 + Vec #3) |
+
+---
+
+### Відповіді на запитання Частини 5
+
+#### 1. Який метод дав кращий результат і чому?
+Найбільш збалансовані та стабільні результати на всіх трьох типах запитів показав **Hybrid Search (RRF)**, оскільки він компенсує слабкі місця кожного окремого підходу:
+* **На Запиті #1 (специфічні терміни MCMC):** `BM25` чудово впіймав точні збіги слів (`0705.0742` про MCMC на 2-му місці), тоді як `Vector Search` трохи розмив увагу на загальні методи семплінгу (`Importance Sampling`). Гібридний пошук вивів на 1-ше місце статтю `0704.3433` (яка була №1 у BM25 і №2 у Vector Search) та втримав у топ-3 спеціалізовану MCMC-роботу `0705.0742`.
+* **На Запиті #2 (описовий запит без точних термінів NLP):** `BM25` спрацював слабо, бо зачепився за окремі слова *«Languages»* та *«Teaching»* і видав нерелевантні статті з генетики (`0705.3895`) та квантової фізики (`0706.0286`). Натомість `Vector Search` розпізнав семантику обробки мови (`0704.3665`, `cs.CL`), і завдяки цьому в `Hybrid Search` саме релевантна NLP-стаття `0704.3665` посіла 1-ше місце (`RRF: 0.02895`).
+* **На Запиті #3 (змішаний запит про SVM і класифікацію):** обидва методи впевнено знайшли ключові роботи по SVM (`0705.0210` та `0705.0209`), а RRF об’єднав їхні сигнали, присудивши обом лідерам однаковий максимальний RRF-скор (`0.03252`) і підтягнувши на 4-те та 5-те місця статті `0705.0197` (класифікація за допомогою SVM) та `0704.1028` (`cs.LG`).
+
+#### 2. Чи є документи в топ-5 гібридного пошуку, яких немає в топ-5 окремих методів, і чому?
+Так, і наші експерименти це наочно підтвердили, особливо на **Запиті #2**:
+* У топ-5 гібридного пошуку на **4-му** та **5-му** місцях з'явилися статті **`0704.1854`** (*Teaching for transfer*, `RRF: 0.02721`) та **`0706.1066`** (*Applying Test-Paradigms in a Generic Tutoring System Concept*, `RRF: 0.02706`), яких **не було в топ-5 жодного окремого методу**.
+* **Чому так сталося:** стаття `0704.1854` посіла 13-те місце у `BM25` і 14-те у `Vector Search` (а `0706.1066` — 24-те у `BM25` і 6-те у `Vector Search`). Оскільки обидва ретривери стабільно вважали ці документи помірно релевантними (вони потрапили в топ-25 кандидатів обох списків), їхні RRF-внески просумувалися ($\frac{1}{60+13} + \frac{1}{60+14} \approx 0.02721$), що виявилося вищим за скор документа, який був, наприклад, на 1-му місці лише в одному списку, але повністю відсутній у топ-25 іншого ($\frac{1}{60+1} + 0 \approx 0.01639$). Таким чином, RRF винагороджує **консенсус** між двома моделями.
+
+#### 3. Як зміна параметра $k$ в RRF впливає на видачу (наприклад, $k=60$ vs $k=1$)?
+У формулі $\text{RRF}(d) = \sum \frac{1}{k + \text{rank}(d)}$ константа $k$ виконує роль **параметра згладжування**, який регулює, наскільки сильно перші позиції переважають над рештою списку:
+* **При малому $k$ (наприклад, $k=1$):** різниця між 1-м, 2-м і 5-м місцями є величезною:
+  * 1-ше місце дає $\frac{1}{1+1} = 0.500$,
+  * 2-ге місце дає $\frac{1}{1+2} = 0.333$,
+  * 10-те місце дає лише $\frac{1}{1+10} = 0.091$.
+  У результаті домінують документи, які посіли топ-1 або топ-2 хоча б в одному з ретриверів (наприклад, у Запиті #2 випадковий збіг BM25 `0706.1201` з 1-го місця отримав би $0.500$ і гарантовано витіснив би консенсусні документи з 13–14 місць). Видача стає «жорсткою» і чутливою до викидів одного ретривера.
+* **При стандартному $k=60$:** крива штрафів за позицію стає пологою ($\frac{1}{61} \approx 0.01639$ для 1-го місця проти $\frac{1}{70} \approx 0.01429$ для 10-го місця — різниця всього ~13%). Це не дає одному ретриверу монополізувати видачу і дозволяє документам, які знайшли **обидва** методи одночасно навіть на 6–15 позиціях, обійти одиночних лідерів.
