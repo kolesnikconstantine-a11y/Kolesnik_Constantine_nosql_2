@@ -1,5 +1,29 @@
+# Секрети та змінні середовища
 .env
+.env.*
+!.env.example
 
+# Великі файли даних та згенеровані ембеддинги (обов'язково за умовою завдання)
 data/
-
 embeddings/
+arxiv.zip
+arxiv-metadata-oai-snapshot.json
+*.parquet
+*.npy
+*.npz
+
+# Віртуальні середовища Python
+.venv/
+venv/
+env/
+ENV/
+
+# Кеш Python та IDE
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
