@@ -77,7 +77,32 @@ Name: count, dtype: int64
 ### Вивід виконання `scripts/02_embed.py`
 
 ``` text
+1. Завантаження датасету з data/arxiv_subset.parquet...
+   Завантажено статей: 10000
+2. Завантаження моделі allenai/specter2_base на пристрій 'cpu'...
+No sentence-transformers model found with name allenai/specter2_base. Creating a new one with mean pooling.
+config.json: 100%|██████████████████████████████████████████████████████████| 754/754 [00:00<00:00, 5.89MB/s]
+D:\00_NoSQLandVDB\7\Kolesnik_Constantine_nosql_2\.venv\Lib\site-packages\huggingface_hub\file_download.py:143: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\a\.cache\huggingface\hub\models--allenai--specter2_base. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+pytorch_model.bin: 100%|██████████████████████████████████████████████████| 440M/440M [00:13<00:00, 33.3MB/s]
+tokenizer_config.json: 100%|████████████████████████████████████████████████| 453/453 [00:00<00:00, 4.41MB/s]
+vocab.txt: 228kB [00:00, 6.11MB/s]
+tokenizer.json: 717kB [00:00, 23.1MB/s]
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+special_tokens_map.json: 100%|██████████████████████████████████████████████| 125/125 [00:00<00:00, 1.24MB/s]
+3. Генерація ембеддингів (batch_size=64, normalize=True)...
+model.safetensors: 100%|██████████████████████████████████████████████████| 440M/440M [00:12<00:00, 36.1MB/s]
+Batches: 100%|█████████████████████████████████████████████████████████████| 157/157 [41:23<00:00, 15.82s/it]
+Batches: 100%|█████████████████████████████████████████████████████████████| 157/157 [41:23<00:00,  2.84s/it]
+4. Валідація результатів:
+   Форма масиву (shape): (10000, 768)
+   Тип даних (dtype):    float32
+   Мінімальна L2-норма:  1.000000
+   Максимальна L2-норма: 1.000000
 
+5. Готово! Ембеддинги збережено у 'embeddings\embeddings.npy' (29.30 МБ).
 ```
 
 
