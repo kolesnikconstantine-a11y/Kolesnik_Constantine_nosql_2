@@ -130,6 +130,7 @@ $$\mathrm{cosine\text{-}similarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \
 
 ### Вивід виконання `scripts/03_load_to_pinecone.py`
 
+``` text
 1. Завантаження датасету та ембеддингів...
    Готово до завантаження: 10000 записів (розмірність 768).
 
@@ -147,12 +148,15 @@ $$\mathrm{cosine\text{-}similarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \
     'index_fullness': 0.0,
     'namespaces': {'': {'vector_count': 10000}},
     'total_vector_count': 10000}
+```
 
 ![Завантаження даних і метадані](images/step1_embed.png)
 
 # Частина 3 — Пошукові запити
 
 ### Вивід виконання `scripts/04_search.py`
+
+``` text
 
 Ініціалізація Pinecone, датасету та моделі...
 No sentence-transformers model found with name allenai/specter2_base. Creating a new one with mean pooling.
@@ -252,7 +256,7 @@ Sphinx-4, from the Carnegie Mellon University. Which is...
 5. [ID: 0704.2201] Value: 0.633001 | Year: 2007 | Title: Arabic Speech Recognition System using CMU-Sphinx4...
 
 Порядок топ-5 ідентичний для всіх трьох метрик: True
-
+```
 
 ### Аналіз результатів пошуку
 
