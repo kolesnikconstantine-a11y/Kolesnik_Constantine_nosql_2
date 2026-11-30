@@ -150,3 +150,4 @@ $$\mathrm{cosine\text{-}similarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \
 
 ![Завантаження даних і метадані](images/step1_embed.png)
 
+# Частина 3 — Пошукові запити
