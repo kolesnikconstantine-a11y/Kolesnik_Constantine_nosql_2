@@ -111,7 +111,7 @@ Batches: 100%|██████████████████████
 
 За визначенням, **косинусна схожість** між двома ненульовими векторами $\mathbf{a}$ та $\mathbf{b}$ у $n$-вимірному просторі обчислюється як відношення їхнього скалярного добутку до добутку їхніх евклідових довжин (L2-норм):
 
-$$\text{cosine\_similarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\|_2 \, \|\mathbf{b}\|_2}$$
+$$\mathrm{cosine\text{-}similarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\|_2 \, \|\mathbf{b}\|_2}$$
 
 Коли ми застосовуємо L2-нормалізацію (`normalize_embeddings=True`), кожен вектор масштабується так, щоб його евклідова норма дорівнювала одиниці:
 
@@ -119,7 +119,7 @@ $$\|\mathbf{a}\|_2 = 1, \quad \|\mathbf{b}\|_2 = 1$$
 
 Підставляючи одиничні норми у формулу косинусної схожості, отримуємо:
 
-$$\text{cosine\_similarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{1 \cdot 1} = \mathbf{a} \cdot \mathbf{b} = \text{dot\_product}(\mathbf{a}, \mathbf{b})$$
+$$\mathrm{cosine\text{-}similarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{1 \cdot 1} = \mathbf{a} \cdot \mathbf{b} = \mathrm{dot\text{-}product}(\mathbf{a}, \mathbf{b})$$
 
 #### Практичний наслідок для векторних баз даних:
 * **Однакове ранжування та значення скорів:** для одиничних векторів обидві метрики повертають ідентичні числа в діапазоні $[-1, 1]$ і дають абсолютно однаковий порядок результатів пошуку.
@@ -127,3 +127,25 @@ $$\text{cosine\_similarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \ma
 
 
  # Частина 2 — Завантаження даних і метадані
+
+### Вивід виконання `scripts/03_load_to_pinecone.py`
+ 
+1. Завантаження датасету та ембеддингів...
+   Готово до завантаження: 10000 записів (розмірність 768).
+
+2. Підключення до Pinecone та перевірка індексу 'arxiv-papers'...
+   Створення нового serverless-індексу 'arxiv-papers' (dim=768, metric=cosine)...
+   Індекс успішно створено та готовий до роботи!
+
+3. Батчеве завантаження векторів із метаданими (batch_size=100)...
+Upsert batches: 100%|██████████████████████████████████████████████████████| 100/100 [01:20<00:00,  1.24it/s]
+
+4. Очікування синхронізації статистики індексу...
+
+5. Статистика індексу (describe_index_stats):
+{'dimension': 768,
+ 'index_fullness': 0.0,
+ 'namespaces': {'': {'vector_count': 10000}},
+ 'total_vector_count': 10000}
+
+ ![Завантаження даних і метадані](images/step1_embed.png)
