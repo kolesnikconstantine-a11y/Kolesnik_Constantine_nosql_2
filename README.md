@@ -151,3 +151,4 @@ $$\mathrm{cosine\text{-}similarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \
     'total_vector_count': 10000}
 
 ![Завантаження даних і метадані](images/step1_embed.png)
+
