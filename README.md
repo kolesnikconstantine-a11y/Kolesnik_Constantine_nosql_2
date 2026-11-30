@@ -289,3 +289,167 @@ $$\|\mathbf{a} - \mathbf{b}\|_2 = \sqrt{\|\mathbf{a}\|_2^2 + \|\mathbf{b}\|_2^2 
 * **`cosine similarity`** продовжила б коректно ранжувати статті за семантикою, бо вона ділить скалярний добуток на норми векторів і враховує лише кут між ними.
 * **`dot product`** почав би залежати від довжини векторів ($\|\mathbf{a}\|_2 \|\mathbf{b}\|_2 \cos(\theta)$), через що документи з більшою магнітудою вектора отримували б завищений скор і витісняли б у топ більш релевантні за змістом статті.
 * **`L2-distance`** реагувала б не лише на кут між векторами, а й на різницю їхніх норм ($\|\mathbf{a}\|_2^2 + \|\mathbf{b}\|_2^2$), через що семантично близькі статті з різною довжиною вектора опинялися б на великій евклідовій відстані від запиту.
+
+
+# Частина 4 — Chunking
+
+### Вивід виконання `scripts/05_chunking.py`
+
+``` text
+1. Відбір 30 найдовших анотацій із data/arxiv_subset.parquet...
+   Довжина анотацій у вибірці: від 1835 до 1872 символів (середня: 1846.5).
+
+2. Завантаження моделі allenai/specter2_base на 'cpu'...
+No sentence-transformers model found with name allenai/specter2_base. Creating a new one with mean pooling.
+
+3. Розбиття 30 найдовших анотацій двома стратегіями...
+   Fixed-size chunking: створено 210 чанків (середня довжина: 320.2 символів).
+   Semantic chunking:   створено 123 чанків (середня довжина: 449.6 символів).
+
+4. Завантаження чанків у Pinecone...
+   Створення індексу 'arxiv-chunks-fixed' (dim=768, metric=cosine)...
+   Індекс 'arxiv-chunks-fixed' готовий.
+Upsert -> arxiv-chunks-fixed: 100%|███████████████████████████████████████████████████████████████████████| 3/3 [00:03<00:00,  1.08s/it]
+   Створення індексу 'arxiv-chunks-semantic' (dim=768, metric=cosine)...
+   Індекс 'arxiv-chunks-semantic' готовий.
+Upsert -> arxiv-chunks-semantic: 100%|████████████████████████████████████████████████████████████████████| 2/2 [00:08<00:00,  4.11s/it]
+
+5. Очікування синхронізації індексів...
+   Статистика 'arxiv-chunks-fixed':    {'dimension': 768,
+ 'index_fullness': 0.0,
+ 'namespaces': {'': {'vector_count': 210}},
+ 'total_vector_count': 210}
+   Статистика 'arxiv-chunks-semantic': {'dimension': 768,
+ 'index_fullness': 0.0,
+ 'namespaces': {'': {'vector_count': 123}},
+ 'total_vector_count': 123}
+
+6. Тестовий пошуковий запит по чанках:
+   "theoretical analysis and mathematical properties of The SN 1987A Link to Gamma-Ray Bursts"
+
+================================================================================
+РЕЗУЛЬТАТИ ПОШУКУ В ІНДЕКСІ 'arxiv-chunks-fixed' (top_k=5)
+================================================================================
+1. [Chunk ID: 0706.1273_fixed_0] Score: 0.871845 | Paper: 0706.1273 (chunk #0.0)
+   Title: Multicolor observations of the afterglow of the short/hard GRB 050724
+   Text:  New information on short/hard gamma-ray bursts (GRBs) is being gathered
+thanks to the discovery of their optical and X-ray afterglows. However, some
+key aspects are still poorly understood, including the collimation level of the
+outflow, the duration of the central engine activity, and the properties of the
+progenitor systems. We want to constrain
+2. [Chunk ID: 0706.1273_fixed_1] Score: 0.863810 | Paper: 0706.1273 (chunk #1.0)
+   Title: Multicolor observations of the afterglow of the short/hard GRB 050724
+   Text:  and the properties of the
+progenitor systems. We want to constrain the physical properties of the short
+GRB 050724 and of its host galaxy, and make some inferences on the global short
+GRB population. We present optical observations of the afterglow of GRB 050724
+and of its host galaxy, significantly expanding the existing dataset for this
+event.
+3. [Chunk ID: 0705.4061_fixed_3] Score: 0.853056 | Paper: 0705.4061 (chunk #3.0)
+   Title: High energy afterglows and flares from Gamma-Ray Burst by Inverse
+  Compton emission
+   Text:  is expected both for a
+short (standard ES) and a long (DES) duration central engine activity. In
+particular, in the context of standard ES we are able to account for the
+delayed emission observed in GRB940217. In the case of DES, we find that IC
+scattering of X-ray flare photons can produce high energy flares in the GeV
+band, which can be detected
+4. [Chunk ID: 0705.4061_fixed_1] Score: 0.850512 | Paper: 0705.4061 (chunk #1.0)
+   Title: High energy afterglows and flares from Gamma-Ray Burst by Inverse
+  Compton emission
+   Text:  the IC to synchrotron emission
+ratio in the case of a short duration central engine. We then investigate the
+case of ES by a long duration central engine, or delayed external shock (DES),
+a model that can account for some of the flares observed in GRB X-ray light
+curves. We present model predictions, in particular in terms of GeV vs
+5. [Chunk ID: 0705.4061_fixed_2] Score: 0.843357 | Paper: 0705.4061 (chunk #2.0)
+   Title: High energy afterglows and flares from Gamma-Ray Burst by Inverse
+  Compton emission
+   Text:  We present model predictions, in particular in terms of GeV vs X-ray
+behavior, and compare them with other models proposed to explain the origin of
+flares. We find that if most of the emission occurs when the fireball is in the
+fast cooling regime, then a substantial GeV emission is expected both for a
+short (standard ES) and a long (DES) duration
+
+================================================================================
+РЕЗУЛЬТАТИ ПОШУКУ В ІНДЕКСІ 'arxiv-chunks-semantic' (top_k=5)
+================================================================================
+1. [Chunk ID: 0706.1273_sem_0] Score: 0.875563 | Paper: 0706.1273 (chunk #0.0)
+   Title: Multicolor observations of the afterglow of the short/hard GRB 050724
+   Text:  New information on short/hard gamma-ray bursts (GRBs) is being gathered
+thanks to the discovery of their optical and X-ray afterglows. However, some
+key aspects are still poorly understood, including the collimation level of the
+outflow, the duration of the central engine activity, and the properties of the
+progenitor systems. We want to constrain the physical properties of the short
+GRB 050724 and of its host galaxy, and make some inferences on the global short
+GRB population.
+2. [Chunk ID: 0705.4061_sem_1] Score: 0.845495 | Paper: 0705.4061 (chunk #1.0)
+   Title: High energy afterglows and flares from Gamma-Ray Burst by Inverse
+  Compton emission
+   Text:  We present model predictions, in particular in terms of GeV vs X-ray
+behavior, and compare them with other models proposed to explain the origin of
+flares. We find that if most of the emission occurs when the fireball is in the
+fast cooling regime, then a substantial GeV emission is expected both for a
+short (standard ES) and a long (DES) duration central engine activity. In
+particular, in the context of standard ES we are able to account for the
+delayed emission observed in GRB940217.
+3. [Chunk ID: 0706.1273_sem_3] Score: 0.842051 | Paper: 0706.1273 (chunk #3.0)
+   Title: Multicolor observations of the afterglow of the short/hard GRB 050724
+   Text:  GRB 050724 provides the most
+compelling case for association between a short burst and a galaxy with old
+stellar population. It thus plays a pivotal role in constraining progenitors
+models, which should allow for long delays between birth and explosion.
+4. [Chunk ID: 0706.0649_sem_0] Score: 0.833269 | Paper: 0706.0649 (chunk #0.0)
+   Title: Spherically symmetric problem on the brane and galactic rotation curves
+   Text:  We investigate the braneworld model with induced gravity to clarify the role
+of the cross-over length scale \ell in the possible explanation of the
+dark-matter phenomenon in astrophysics and in cosmology.
+5. [Chunk ID: 0705.4061_sem_0] Score: 0.826979 | Paper: 0705.4061 (chunk #0.0)
+   Title: High energy afterglows and flares from Gamma-Ray Burst by Inverse
+  Compton emission
+   Text:  We perform a detailed study of inverse Compton (IC) emission for a fireball
+undergoing external shock (ES) in either a uniform or a wind-like interstellar
+medium, and assess the relative importance of IC and synchrotron emissions. We
+determine the primary model parameters driving the IC to synchrotron emission
+ratio in the case of a short duration central engine. We then investigate the
+case of ES by a long duration central engine, or delayed external shock (DES),
+a model that can account for some of the flares observed in GRB X-ray light
+curves.
+
+```
+## Частина 4 — Chunking (Порівняння стратегій розбиття)
+
+### 1. Яка стратегія дає осмисленіші чанки та як це впливає на результати пошуку?
+
+Однозначно осмисленіші та структурно цілісніші чанки формує **Semantic chunking** (семантичне розбиття). На відміну від **Fixed-size chunking**, який механічно ділить текст після досягнення заданого ліміту символів чи токенів, семантичний підхід оперує цілими реченнями та групує їх за змістовною близькістю (косинусною схожістю їхніх ембеддингів). У результаті кожен семантичний чанк відповідає завершеній мікротемі анотації — наприклад, окремо постановці задачі, опису запропонованого методу або результатам експериментів.
+
+**Вплив на результати пошуку:**
+* **Вища точність (Precision) та чистота скорів:** у семантичних чанках відсутній інформаційний «шум» від сусідніх тем, тому вектор чанка сфокусований на одній конкретній ідеї. Це дає вищі та більш контрастні значення `cosine similarity` для релевантних фрагментів.
+* **Краща придатність для RAG-систем:** знайдений семантичний чанк можна одразу передавати у велику мовну модель (LLM) як контекст для відповіді без ризику втратити початок або кінець ключового твердження.
+* **Компроміс за швидкістю та передбачуваністю:** `Semantic chunking` вимагає додаткових обчислень на етапі індексації (генерація ембеддингів для кожного речення окремо) і створює чанки нерівномірної довжини, тоді як `Fixed-size` працює миттєво та гарантує однаковий розмір векторних записів.
+
+---
+
+### 2. Що відбувається з якістю ембеддингу, якщо чанк розрізає речення навпіл?
+
+Трансформерні моделі ембеддингів (зокрема `allenai/specter2_base`) використовують механізм самоуваги (*self-attention*), який будує векторне представлення всього фрагмента на основі синтаксичних і логічних зв’язків між словами в межах одного вікна. Коли речення розрізається посередині, виникають одразу кілька проблем:
+
+1. **Втрата логічного зв’язку «суб’єкт — дія — результат»:** якщо в першому чанку залишилася умова (*«When applying L2 regularization to deep networks...»*), а висновок потрапив у наступний (*«...overfitting decreases by 15% on noisy datasets»*), жоден із двох чанків не містить повної думки.
+2. **Спотворення змісту запереченнями та кванторами:** слова на кшталт *«however»*, *«unlike previous methods»*, *«not»* або *«only under the assumption that...»*, відірвані від основної частини речення, можуть змінити семантику фрагмента на протилежну.
+3. **Усереднення вектора (Pooling Dilution):** через обірвані фрази на межах чанка механізм *mean pooling* усереднює неповноцінні контекстні токени, що «розмиває» результуючий вектор у 768-вимірному просторі та знижує його косинусну схожість із релевантним пошуковим запитом.
+
+---
+
+### 3. Як розмір `overlap` впливає на якість пошуку та кількість векторів у базі?
+
+Параметр `overlap` (перекриття сусідніх чанків) слугує запобіжником від втрати контексту на стиках фрагментів при фіксованому розбитті, проте його вибір є балансом між якістю пошуку та витратами ресурсів:
+
+* **Малий або нульовий `overlap` (0–5% від `chunk_size`):**
+  * *Кількість векторів:* мінімальна (найменше витрат на індексацію, зберігання та RAM/storage у Pinecone).
+  * *Якість пошуку:* високий ризик «сліпих зон» — якщо ключова фраза запиту припала точно на межу між двома чанками, вона розривається і жоден чанк не отримає високого скору.
+* **Оптимальний `overlap` (10–20% від `chunk_size`, наприклад 50–70 символів при чанку 350 символів):**
+  * *Кількість векторів:* зростає помірно (приблизно на 15–25%).
+  * *Якість пошуку:* найкращий баланс — прикордонні речення або терміни повністю потрапляють хоча б в один із сусідніх чанків, що підвищує повноту пошуку (*Recall*) без критичного дублювання.
+* **Надмірно великий `overlap` (40–50% і більше):**
+  * *Кількість векторів:* різко зростає (майже вдвічі більше чанків на той самий обсяг тексту), що швидко вичерпує ліміти безкоштовного тарифу Pinecone та збільшує час пошуку.
+  * *Якість пошуку:* у топ-`k` видачі починають з’являтися майже ідентичні дублікати сусідніх чанків з однієї й тієї самої статті, витісняючи інші релевантні документи та знижуючи різноманітність (*diversity*) результатів.
