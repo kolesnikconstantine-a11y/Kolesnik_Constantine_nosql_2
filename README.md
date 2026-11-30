@@ -111,9 +111,7 @@ Batches: 100%|██████████████████████
 
 За визначенням, **косинусна схожість** між двома ненульовими векторами $\mathbf{a}$ та $\mathbf{b}$ у $n$-вимірному просторі обчислюється як відношення їхнього скалярного добутку до добутку їхніх евклідових довжин (L2-норм):
 
-$$\text{cosine\_similarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\|_2 \, \|\mathbf{b}\|_2}$$
-
-$$\text{cosine\_similarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\|_2 \, \|\mathbf{b}\|_2}$$
+$$\mathrm{cosine\text{-}similarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\|_2 \, \|\mathbf{b}\|_2}$$
 
 Коли ми застосовуємо L2-нормалізацію (`normalize_embeddings=True`), кожен вектор масштабується так, щоб його евклідова норма дорівнювала одиниці:
 
@@ -121,11 +119,7 @@ $$\|\mathbf{a}\|_2 = 1, \quad \|\mathbf{b}\|_2 = 1$$
 
 Підставляючи одиничні норми у формулу косинусної схожості, отримуємо:
 
-$$\text{cosine\_similarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{1 \cdot 1} = \mathbf{a} \cdot \mathbf{b} = \text{dot\_product}(\mathbf{a}, \mathbf{b})$$
-
-
-$$\text{cosine\_similarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{1 \cdot 1} = \mathbf{a} \cdot \mathbf{b} = \text{dot\_product}(\mathbf{a}, \mathbf{b})$$
-
+$$\mathrm{cosine\text{-}similarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{1 \cdot 1} = \mathbf{a} \cdot \mathbf{b} = \mathrm{dot\text{-}product}(\mathbf{a}, \mathbf{b})$$
 
 #### Практичний наслідок для векторних баз даних:
 * **Однакове ранжування та значення скорів:** для одиничних векторів обидві метрики повертають ідентичні числа в діапазоні $[-1, 1]$ і дають абсолютно однаковий порядок результатів пошуку.
