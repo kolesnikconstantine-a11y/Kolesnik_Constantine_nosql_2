@@ -151,3 +151,137 @@ $$\mathrm{cosine\text{-}similarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \
 ![Завантаження даних і метадані](images/step1_embed.png)
 
 # Частина 3 — Пошукові запити
+
+### Вивід виконання `scripts/04_search.py`
+
+Ініціалізація Pinecone, датасету та моделі...
+No sentence-transformers model found with name allenai/specter2_base. Creating a new one with mean pooling.
+
+Тестовий запит: "transformer attention mechanism for natural language processing"
+
+================================================================================
+1. ЧИСТИЙ СЕМАНТИЧНИЙ ПОШУК (top_k=5)
+Запит: 'transformer attention mechanism for natural language processing'
+================================================================================
+1. [ID: 0704.3665] Score: 0.827912 | Year: 2007.0 | Cat: cs.CL
+   Title:    On the Development of Text Input Method - Lessons Learned
+   Abstract: Intelligent Input Methods (IM) are essential for making text entries in many
+East Asian scripts, but their application to other languages has not been fully
+explored. This paper discusses how such too...
+2. [ID: 0706.0249] Score: 0.801572 | Year: 2007.0 | Cat: math.CO
+   Title:    The Compositions of the Differential Operations and Gateaux Directional
+  Derivative
+   Abstract: In this paper we determine the number of the meaningful compositions of
+higher order of the differential operations and Gateaux directional derivative....
+3. [ID: 0704.3886] Score: 0.800088 | Year: 2007.0 | Cat: cs.AI
+   Title:    A Note on Ontology and Ordinary Language
+   Abstract: We argue for a compositional semantics grounded in a strongly typed ontology
+that reflects our commonsense view of the world and the way we talk about it.
+Assuming such a structure we show that the se...
+4. [ID: 0704.3662] Score: 0.799774 | Year: 2007.0 | Cat: cs.HC
+   Title:    An Automated Evaluation Metric for Chinese Text Entry
+   Abstract: In this paper, we propose an automated evaluation metric for text entry. We
+also consider possible improvements to existing text entry evaluation metrics,
+such as the minimum string distance error rat...
+5. [ID: 0704.2201] Score: 0.799686 | Year: 2007.0 | Cat: cs.CL
+   Title:    Arabic Speech Recognition System using CMU-Sphinx4
+   Abstract: In this paper we present the creation of an Arabic version of Automated
+Speech Recognition System (ASR). This system is based on the open source
+Sphinx-4, from the Carnegie Mellon University. Which is...
+
+================================================================================
+2A. ПОШУК ІЗ ФІЛЬТРАЦІЄЮ — Приклад A (year >= 2021 AND category == 'cs.LG')
+================================================================================
+Результатів не знайдено (порожній список).
+
+================================================================================
+2B. ПОШУК ІЗ ФІЛЬТРАЦІЄЮ — Приклад B (year < 2015, будь-яка категорія)
+================================================================================
+1. [ID: 0704.3665] Score: 0.827912 | Year: 2007.0 | Cat: cs.CL
+   Title:    On the Development of Text Input Method - Lessons Learned
+   Abstract: Intelligent Input Methods (IM) are essential for making text entries in many
+East Asian scripts, but their application to other languages has not been fully
+explored. This paper discusses how such too...
+2. [ID: 0706.0249] Score: 0.801572 | Year: 2007.0 | Cat: math.CO
+   Title:    The Compositions of the Differential Operations and Gateaux Directional
+  Derivative
+   Abstract: In this paper we determine the number of the meaningful compositions of
+higher order of the differential operations and Gateaux directional derivative....
+3. [ID: 0704.3886] Score: 0.800088 | Year: 2007.0 | Cat: cs.AI
+   Title:    A Note on Ontology and Ordinary Language
+   Abstract: We argue for a compositional semantics grounded in a strongly typed ontology
+that reflects our commonsense view of the world and the way we talk about it.
+Assuming such a structure we show that the se...
+4. [ID: 0704.3662] Score: 0.799774 | Year: 2007.0 | Cat: cs.HC
+   Title:    An Automated Evaluation Metric for Chinese Text Entry
+   Abstract: In this paper, we propose an automated evaluation metric for text entry. We
+also consider possible improvements to existing text entry evaluation metrics,
+such as the minimum string distance error rat...
+5. [ID: 0704.2201] Score: 0.799686 | Year: 2007.0 | Cat: cs.CL
+   Title:    Arabic Speech Recognition System using CMU-Sphinx4
+   Abstract: In this paper we present the creation of an Arabic version of Automated
+Speech Recognition System (ASR). This system is based on the open source
+Sphinx-4, from the Carnegie Mellon University. Which is...
+
+================================================================================
+3. ЛОКАЛЬНЕ ПОРІВНЯННЯ МЕТРИК (Cosine vs Dot Product vs L2-Distance)
+================================================================================
+
+--- COSINE SIMILARITY (більше = краще) ---
+1. [ID: 0704.3665] Value: 0.827892 | Year: 2007 | Title: On the Development of Text Input Method - Lessons Learned...
+2. [ID: 0706.0249] Value: 0.801654 | Year: 2007 | Title: The Compositions of the Differential Operations and Gateaux Directional
+  D...
+3. [ID: 0704.3886] Value: 0.800185 | Year: 2007 | Title: A Note on Ontology and Ordinary Language...
+4. [ID: 0704.3662] Value: 0.799713 | Year: 2007 | Title: An Automated Evaluation Metric for Chinese Text Entry...
+5. [ID: 0704.2201] Value: 0.799655 | Year: 2007 | Title: Arabic Speech Recognition System using CMU-Sphinx4...
+
+--- DOT PRODUCT (більше = краще) ---
+1. [ID: 0704.3665] Value: 0.827892 | Year: 2007 | Title: On the Development of Text Input Method - Lessons Learned...
+2. [ID: 0706.0249] Value: 0.801654 | Year: 2007 | Title: The Compositions of the Differential Operations and Gateaux Directional
+  D...
+3. [ID: 0704.3886] Value: 0.800185 | Year: 2007 | Title: A Note on Ontology and Ordinary Language...
+4. [ID: 0704.3662] Value: 0.799713 | Year: 2007 | Title: An Automated Evaluation Metric for Chinese Text Entry...
+5. [ID: 0704.2201] Value: 0.799655 | Year: 2007 | Title: Arabic Speech Recognition System using CMU-Sphinx4...
+
+--- L2-DISTANCE / EUCLIDEAN (менше = краще) ---
+1. [ID: 0704.3665] Value: 0.586699 | Year: 2007 | Title: On the Development of Text Input Method - Lessons Learned...
+2. [ID: 0706.0249] Value: 0.629834 | Year: 2007 | Title: The Compositions of the Differential Operations and Gateaux Directional
+  D...
+3. [ID: 0704.3886] Value: 0.632163 | Year: 2007 | Title: A Note on Ontology and Ordinary Language...
+4. [ID: 0704.3662] Value: 0.632909 | Year: 2007 | Title: An Automated Evaluation Metric for Chinese Text Entry...
+5. [ID: 0704.2201] Value: 0.633001 | Year: 2007 | Title: Arabic Speech Recognition System using CMU-Sphinx4...
+
+Порядок топ-5 ідентичний для всіх трьох метрик: True
+
+
+### Аналіз результатів пошуку
+
+1. **Чистий семантичний пошук (`top_k=5`):**
+   За запитом `"transformer attention mechanism for natural language processing"` модель знайшла статті 2007 року, тематично пов'язані з обробкою природної мови, семантикою та розпізнаванням мовлення: зокрема `0704.3665` (*On the Development of Text Input Method*, `cs.CL`, score `0.827912`), `0704.3886` (*A Note on Ontology and Ordinary Language*, `cs.AI`, score `0.800088`) та `0704.2201` (*Arabic Speech Recognition System using CMU-Sphinx4*, `cs.CL`, score `0.799686`). Оскільки архітектура Transformer з'явилася лише у 2017 році, у вибірці 2007 року семантичний пошук підібрав найближчі за змістом NLP-роботи того періоду.
+
+2. **Порівняння фільтрації (Приклад A vs Приклад B):**
+   * **Приклад A** (`year >= 2021` та `category == "cs.LG"`): повернув порожній список. Причина в тому, що підмножина `arxiv_subset.parquet` містить перші 10 000 записів архіву arXiv, які датовані переважно **2007 роком** — тож статей за останні 5 років у цій вибірці просто немає.
+   * **Приклад B** (`year < 2015`, без обмеження за категорією): видав повністю ідентичний топ-5 до чистого семантичного пошуку (починаючи зі статті `0704.3665` зі скором `0.827912`), оскільки всі релевантні статті в нашій базі й так опубліковані до 2015 року, а зняття фільтра за категорією дозволило включити роботи з різних розділів (`cs.CL`, `math.CO`, `cs.AI`, `cs.HC`).
+
+---
+
+### Відповіді на обов’язкові теоретичні запитання
+
+#### 1. Чи збігаються топ-5 для `cosine` і `dot product` і чому?
+Так, топ-5 статей, їхній порядок і навіть точні значення скорів (наприклад, `0.827892` для `0704.3665` та `0.801654` для `0706.0249`) **повністю збігаються**.
+
+Це пояснюється тим, що як документи в `02_embed.py`, так і вектор запиту були попередньо L2-нормалізовані (`normalize_embeddings=True`), тобто їхня евклідова довжина дорівнює одиниці ($\|\mathbf{a}\|_2 = 1$, $\|\mathbf{b}\|_2 = 1$). За цієї умови знаменник у формулі косинусної схожості дорівнює $1$, і косинусна схожість перетворюється на звичайний скалярний добуток:
+$$\cos(\theta) = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\|_2 \|\mathbf{b}\|_2} = \mathbf{a} \cdot \mathbf{b}$$
+
+#### 2. Чи відрізняються результати для `L2` і чому?
+Ні, порядок топ-5 результатів для евклідової відстані (`L2-distance`) **не відрізняється** від `cosine` і `dot product` (`Порядок топ-5 ідентичний для всіх трьох метрик: True`). Змінюється лише напрямок і шкала числових значень: замість максимізації схожості (`0.827892` → `0.799655`) ми бачимо мінімізацію відстані (`0.586699` → `0.633001`).
+
+На одиничній гіперсфері ($\|\mathbf{a}\|_2 = \|\mathbf{b}\|_2 = 1$) евклідова відстань однозначно виражається через косинусну схожість:
+$$\|\mathbf{a} - \mathbf{b}\|_2 = \sqrt{\|\mathbf{a}\|_2^2 + \|\mathbf{b}\|_2^2 - 2(\mathbf{a} \cdot \mathbf{b})} = \sqrt{2(1 - \cos(\theta))}$$
+Можна перевірити прямо на нашому першому результаті (`0704.3665`): $\sqrt{2 \cdot (1 - 0.827892)} = \sqrt{0.344216} \approx 0.586699$, що точно збігається з виводом скрипту. Оскільки $\sqrt{2(1 - \cos(\theta))}$ є строго спадною функцією від $\cos(\theta)$, найменша відстань завжди відповідає найбільшій косинусній схожості.
+
+#### 3. Що сталося б, якби ембеддинги не були нормалізовані?
+Якби ембеддинги не мали одиничної довжини ($\|\mathbf{v}\|_2 \neq 1$), результати цих метрик **розійшлися б**:
+* **`cosine similarity`** продовжила б коректно ранжувати статті за семантикою, бо вона ділить скалярний добуток на норми векторів і враховує лише кут між ними.
+* **`dot product`** почав би залежати від довжини векторів ($\|\mathbf{a}\|_2 \|\mathbf{b}\|_2 \cos(\theta)$), через що документи з більшою магнітудою вектора отримували б завищений скор і витісняли б у топ більш релевантні за змістом статті.
+* **`L2-distance`** реагувала б не лише на кут між векторами, а й на різницю їхніх норм ($\|\mathbf{a}\|_2^2 + \|\mathbf{b}\|_2^2$), через що семантично близькі статті з різною довжиною вектора опинялися б на великій евклідовій відстані від запиту.
